@@ -65,6 +65,13 @@ ActiveRecord::Schema[8.1].define(version: 2026_08_11_150000) do
     t.index ["user_id"], name: "index_legal_acceptances_on_user_id"
   end
 
+  create_table "messages", force: :cascade do |t|
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.string "display_name", null: false
+    t.datetime "updated_at", null: false
+  end
+
   create_table "nondisposable_disposable_domains", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.string "name", null: false

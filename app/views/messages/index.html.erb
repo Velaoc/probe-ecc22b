@@ -1,0 +1,56 @@
+<% identity = Rails.configuration.x.foundation %>
+<% title "The wall" %>
+
+<section class="md-hero" aria-labelledby="hero-title">
+  <div class="md-hero__inner">
+    <div>
+      <p class="md-section__eyebrow"><%= identity[:application_name] %></p>
+      <h1 id="hero-title">Sign the guestbook.</h1>
+      <p><%= identity[:default_page_description] %></p>
+    </div>
+    <div class="md-hero__art" aria-hidden="true"><div class="md-hero__orb"></div></div>
+  </div>
+</section>
+
+<section class="md-section" aria-labelledby="sign-title">
+  <div class="md-section__inner md-wall-layout">
+    <div>
+      <p class="md-section__eyebrow">Leave a note</p>
+      <h2 id="sign-title" class="md-section__heading">Say hello to everyone.</h2>
+
+      <%= form_with(model: @message, url: root_path) do |form| %>
+        <div class="md-card md-card--filled md-guest-form">
+          <%= md_text_field(form, :display_name, label: "Your name", type: :text, autocomplete: "name", maxlength: 80) %>
+          <div class="md-field">
+            <%= form.label :body, "Your message", class: "md-field__label" %>
+            <%= form.text_area :body, class: "md-field__input", rows: 4, maxlength: 500 %>
+          </div>
+          <div class="md-actions">
+            <%= md_button("Post to the wall", type: "submit") %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <div>
+      <p class="md-section__eyebrow">The wall</p>
+      <h2 class="md-section__heading">What everyone said.</h2>
+
+      <% if @messages.any? %>
+        <ol class="md-wall" reversed>
+          <% @messages.each do |message| %>
+            <li class="md-card md-card--outlined md-wall__entry" id="<%= dom_id(message) %>">
+              <div class="md-wall__meta">
+                <strong class="md-wall__name"><%= message.display_name %></strong>
+                <time class="md-wall__time" datetime="<%= message.created_at.iso8601 %>"><%= message.created_at.to_fs(:long) %></time>
+              </div>
+              <p class="md-wall__body"><%= message.body %></p>
+            </li>
+          <% end %>
+        </ol>
+      <% else %>
+        <p class="md-wall__empty">No messages yet — be the first to sign the guestbook.</p>
+      <% end %>
+    </div>
+  </div>
+</section>

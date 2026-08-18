@@ -1,0 +1,19 @@
+# Starter guestbook messages, newest first by created_at. Timestamps are
+# deliberately distinct so ordering assertions are deterministic.
+welcome:
+  display_name: Maya
+  body: Welcome to the guestbook! Leave a note for everyone who stops by.
+  created_at: <%= 2.days.ago.to_fs(:db) %>
+  updated_at: <%= 2.days.ago.to_fs(:db) %>
+
+first:
+  display_name: Theo
+  body: First! This page is brand new and I love it already.
+  created_at: <%= 1.day.ago.to_fs(:db) %>
+  updated_at: <%= 1.day.ago.to_fs(:db) %>
+
+hello:
+  display_name: Priya
+  body: Hello from across the world. 👋
+  created_at: <%= 3.hours.ago.to_fs(:db) %>
+  updated_at: <%= 3.hours.ago.to_fs(:db) %>

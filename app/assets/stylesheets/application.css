@@ -8,3 +8,61 @@
  *
  * Consider organizing styles into separate files for maintainability.
  */
+
+/* Guestbook wall: a two-column layout on wide screens that stacks the form
+ * above the wall on narrow ones. */
+.md-wall-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(32px, 6vw, 64px);
+  align-items: start;
+}
+
+.md-guest-form {
+  display: grid;
+  gap: 16px;
+}
+
+.md-wall {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 16px;
+}
+
+.md-wall__entry {
+  display: grid;
+  gap: 8px;
+}
+
+.md-wall__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: baseline;
+}
+
+.md-wall__name {
+  font-size: var(--md-sys-typescale-title-medium-size);
+}
+
+.md-wall__time {
+  color: var(--md-sys-color-on-surface-variant);
+  font-size: var(--md-sys-typescale-label-medium-size);
+}
+
+.md-wall__body {
+  margin: 0;
+  white-space: pre-wrap;
+}
+
+.md-wall__empty {
+  color: var(--md-sys-color-on-surface-variant);
+}
+
+@media (max-width: 720px) {
+  .md-wall-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

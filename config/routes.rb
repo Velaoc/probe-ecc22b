@@ -130,6 +130,7 @@ Rails.application.routes.draw do
     get "session", to: "sessions#show", as: :session
   end
 
-  # Minimal landing page until the M7 marketing set replaces it.
-    root "foundation/home#show"
+  # One-page guestbook: the form and the wall share the root URL.
+  root "messages#index"
+  post "messages", to: "messages#create", as: :messages
 end
